@@ -11,6 +11,10 @@ from Meditron, OpenBioLLM, BiMedIx, and GPT-4o. The classification labels are
 required input format and [results/README.md](results/README.md) for the
 reported results.
 
+## License
+
+The data and code is released under the [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) license.
+
 ## Included methods
 
 | Script in `scripts/` | Selected configuration | Reported average macro-F1 |
