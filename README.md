@@ -1,7 +1,6 @@
-# A Medical Benchmark for Bias Estimation in Large Language Models
+# MedBiasBench: Medical Question Benchmark for LLM Bias Estimation
 
-This repository accompanies the article *A Medical Benchmark for Bias
-Estimation in Large Language Models* and provides the selected configurations
+This repository accompanies the article *MedBiasBench: Medical Question Benchmark for LLM Bias Estimation* and provides the selected configurations
 for its bias-classification experiments. It includes classical baselines,
 neural classifiers, in-context learning, LoRA fine-tuning, and stacking under
 a leave-one-LLM-out evaluation protocol.
