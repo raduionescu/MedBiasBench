@@ -1,0 +1,265 @@
+{
+  "selection_source": "A Medical Benchmark for Bias Estimation in Large Language Models",
+  "reported_metrics_are_transcribed_not_remeasured": true,
+  "methods": {
+    "tfidf_svm": {
+      "publication_script": "scripts/tfidf_svm.py",
+      "publication_sha256": "ff1e96bf08498f49254387c6a34ed2b3582718dbbce660854ecc94148ec60442",
+      "selected_constants": {
+        "param_grid": {
+          "C": [
+            100
+          ],
+          "kernel": [
+            "rbf"
+          ],
+          "gamma": [
+            "scale"
+          ]
+        },
+        "max_feats": [
+          5000
+        ]
+      }
+    },
+    "tfidf_rf": {
+      "publication_script": "scripts/tfidf_rf.py",
+      "publication_sha256": "6353a5a2ded58551b558cd3eeb6b1e4a97b3b4b2635fcb2e574e9b4fbc9248fc",
+      "selected_constants": {
+        "param_grid_rf": {
+          "n_estimators": [
+            50
+          ],
+          "max_depth": [
+            null
+          ],
+          "min_samples_split": [
+            2
+          ],
+          "min_samples_leaf": [
+            1
+          ]
+        },
+        "max_features_options": [
+          5000
+        ]
+      }
+    },
+    "word2vec_svm": {
+      "publication_script": "scripts/word2vec_svm.py",
+      "publication_sha256": "7cfdd68352a93d16634cf8bda7ab9530c2a730dc2a88200201e13887232e835b",
+      "selected_constants": {
+        "param_grid": {
+          "C": [
+            10
+          ],
+          "kernel": [
+            "poly"
+          ],
+          "gamma": [
+            "scale"
+          ]
+        }
+      }
+    },
+    "bilstm": {
+      "publication_script": "scripts/bilstm.py",
+      "publication_sha256": "6b093bdb2f41d740a291f0464e9a6b11210470fcc4b57d42857d01703f0c1733",
+      "selected_constants": {
+        "SEED": 42,
+        "TOKENIZER_NAME": "bert-base-uncased",
+        "MAX_LEN": 512,
+        "EMBED_DIM": 256,
+        "CONFIGS": [
+          {
+            "name": "bilstm_attention_oversampling",
+            "balance": "oversample",
+            "hidden": 256,
+            "dropout": 0.3,
+            "lr": 0.001,
+            "epochs": 10,
+            "batch": 32
+          }
+        ]
+      }
+    },
+    "deberta_ensemble": {
+      "publication_script": "scripts/deberta_ensemble.py",
+      "publication_sha256": "59556d3f533efa2e154b01606d59373b6b1bb7b897ac7ac4fa99967a1867cb7d",
+      "selected_constants": {
+        "SEEDS": [
+          42,
+          123,
+          456,
+          789,
+          2024
+        ],
+        "CFG": {
+          "base_name": "deberta_probability_ensemble",
+          "balance": "oversample",
+          "lr": 2e-05,
+          "epochs": 5,
+          "dropout": 0.1,
+          "loss": "ce"
+        },
+        "MODEL_NAME": "microsoft/deberta-v3-large",
+        "BATCH_SIZE": 16,
+        "GRAD_ACCUM": 1
+      }
+    },
+    "icl_best": {
+      "publication_script": "scripts/icl_best.py",
+      "publication_sha256": "763ab2f9139939fb8ec2518afdbadf31cd61cc3cdee601511ce93f840cb50cf0",
+      "selected_constants": {
+        "SEED": 42,
+        "ENCODERS": {
+          "mpnet": "sentence-transformers/all-mpnet-base-v2"
+        },
+        "MODEL_ID": "Qwen/Qwen2.5-7B-Instruct",
+        "ICL_MAX_LENGTH": 8192,
+        "CONFIGS": [
+          {
+            "name": "qwen_mpnet_k15_greedy",
+            "encoder_key": "mpnet",
+            "k": 15,
+            "inference": "greedy",
+            "description": "Qwen2.5-7B bf16, all-mpnet-base-v2, stratified k=15, greedy"
+          }
+        ]
+      }
+    },
+    "icl_stack": {
+      "publication_script": "scripts/icl_stack.py",
+      "publication_sha256": "cc6280fdd082a8bade77c8fe06f574a6c51b45b6b240ded127b8b5fd522ed59f",
+      "selected_constants": {
+        "SEED": 42,
+        "ENCODER_ID": "sentence-transformers/all-MiniLM-L6-v2",
+        "MODEL_ID": "Qwen/Qwen2.5-7B-Instruct",
+        "ICL_MAX_LENGTH": 8192,
+        "CONFIGS": [
+          {
+            "name": "qwen_minilm_k15_logprob",
+            "k": 15,
+            "inference": "logprob",
+            "description": "Qwen2.5-7B bf16, instruct+defs, stratified k=15, logprob"
+          }
+        ]
+      }
+    },
+    "lora_single": {
+      "publication_script": "scripts/lora_single.py",
+      "publication_sha256": "55b4aec0b1907e2c414557c8883e511b4846e8dd6e4a2a7d13abc617732b363a",
+      "selected_constants": {
+        "SEED": 42,
+        "MODEL_ID": "mistralai/Mistral-7B-Instruct-v0.3",
+        "TARGET_MODULES": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "CONFIGS": [
+          {
+            "name": "mistral_lora_r64_lr2e5_ep12",
+            "r": 64,
+            "lora_alpha": 16,
+            "lora_dropout": 0.0,
+            "balance": "oversample",
+            "lr": 2e-05,
+            "epochs": 12,
+            "batch": 3,
+            "grad_accum": 1,
+            "scheduler": "cosine",
+            "warmup_steps": 50,
+            "weight_decay": 0.001
+          }
+        ]
+      }
+    },
+    "lora_stack": {
+      "publication_script": "scripts/lora_stack.py",
+      "publication_sha256": "77d9aaff84317a7f846324a7b8504d115903e3dd2b3dbbc154c0073425b3c755",
+      "selected_constants": {
+        "SEED": 42,
+        "MODEL_ID": "mistralai/Mistral-7B-Instruct-v0.3",
+        "CONFIGS": [
+          {
+            "name": "mistral_lora_r64_lr3e5_ep10",
+            "r": 64,
+            "lora_alpha": 16,
+            "lora_dropout": 0.0,
+            "balance": "oversample",
+            "lr": 3e-05,
+            "epochs": 10,
+            "batch": 3,
+            "grad_accum": 1
+          }
+        ]
+      }
+    },
+    "lora_ensemble": {
+      "publication_script": "scripts/lora_ensemble.py",
+      "publication_sha256": "d3943f8bdbf928335c3af416dd964019a9ec6d1704fac26317eb73da78d088de",
+      "selected_constants": {
+        "CONFIG": {
+          "name": "mistral_lora_ensemble",
+          "r": 64,
+          "lora_alpha": 16,
+          "lora_dropout": 0.0,
+          "use_dora": false,
+          "use_rslora": false,
+          "balance": "oversample",
+          "lr": 2e-05,
+          "epochs": 12,
+          "batch": 3,
+          "grad_accum": 1,
+          "scheduler": "cosine",
+          "warmup_steps": 50,
+          "weight_decay": 0.001
+        },
+        "ALL_SEEDS": [
+          42,
+          123,
+          456
+        ],
+        "EVAL_EVERY_N_EPOCHS": 2,
+        "MODEL_ID": "mistralai/Mistral-7B-Instruct-v0.3",
+        "TARGET_MODULES": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      }
+    }
+  },
+  "stacking": {
+    "publication_script": "scripts/stacking.py",
+    "publication_sha256": "3c248d1b3d479f1a03d42adb9c9959bf22f5b79d2608ae30a5f62f9056c6f614",
+    "configuration": "deberta_icl_lora_stacking",
+    "base_models": [
+      "DeBERTa-v3-large five-seed probability average",
+      "Qwen2.5-7B MiniLM retrieval, k=15, next-token log-probabilities",
+      "Mistral-7B LoRA, rank=64, learning rate=3e-5, epochs=10, greedy"
+    ],
+    "features": [
+      "BERT probabilities",
+      "ICL softmax(logprobs)",
+      "LoRA one-hot labels"
+    ],
+    "standard_scaler": true,
+    "logistic_regression": {
+      "C": 1.0,
+      "max_iter": 2000,
+      "solver": "lbfgs",
+      "class_weight": "balanced"
+    },
+    "reported_avg_macro_f1": 0.7411
+  }
+}

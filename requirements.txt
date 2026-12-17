@@ -1,0 +1,20 @@
+# Proposed compatible environment, NOT the lockfile of the published runs.
+# Historical pins are retained separately in requirements-historical.txt.
+numpy==2.2.5
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.2
+matplotlib==3.10.1
+seaborn==0.13.2
+gspread==6.2.0
+gensim==4.4.0
+torch>=2.6,<3
+transformers>=4.56,<5
+sentence-transformers>=3.4,<6
+datasets>=3.5,<5
+peft>=0.15,<1
+trl>=0.24,<0.25
+accelerate>=1.5,<2
+sentencepiece==0.2.0
+protobuf>=6.30,<7
+tqdm>=4.67,<5
